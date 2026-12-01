@@ -6,14 +6,15 @@
 % Requires helper functions in the same folder:
 %   - atmosphere_ussa1976.m
 %   - ideal_nozzle_cf.m
+%   - integrate_vertical_rk4.m
 %
 % Outputs:
 %   - Command Window nozzle/chamber/injector sizing & loop-closure verification tables
 %   - phase3_loop_closed_trajectory.csv
-%   - phase3_loop_closure_trajectory_matlab.png
-%   - phase3_thrust_chamber_cross_section_matlab.png
+%   - phase3_loop_closure_trajectory.png
+%   - phase3_thrust_chamber_cross_section.png
 
-clear; clc; close all;
+clear; close all;
 
 %% 1. Global Constants & Phase 2 Carried-Through Engine Inputs
 g0        = 9.80665;          % Standard gravity [m/s^2]
@@ -126,12 +127,12 @@ Aref       = pi * 0.20^2 / 4.0;
 Cd_aero    = 0.40;
 dt_sim     = 0.02;
 
-trP1_DragVG    = integrate_loop_closed(F_SL, Pe, Ae, mdot_p1, m0_p1,     tp, Cd_aero, Aref, true,  true,  false, dt_sim);
-trP3_NoDragCG  = integrate_loop_closed(F_SL, Pe, Ae, mdot,    m0_closed, tp, Cd_aero, Aref, false, false, false, dt_sim);
-trP3_SL_DragCG = integrate_loop_closed(F_SL, Pe, Ae, mdot,    m0_closed, tp, Cd_aero, Aref, true,  false, false, dt_sim);
-trP3_SL_DragVG = integrate_loop_closed(F_SL, Pe, Ae, mdot,    m0_closed, tp, Cd_aero, Aref, true,  true,  false, dt_sim);
-trP3_Alt_NoDrg = integrate_loop_closed(F_SL, Pe, Ae, mdot,    m0_closed, tp, Cd_aero, Aref, false, true,  true,  dt_sim);
-trP3_Alt_Drag  = integrate_loop_closed(F_SL, Pe, Ae, mdot,    m0_closed, tp, Cd_aero, Aref, true,  true,  true,  dt_sim);
+trP1_DragVG    = integrate_vertical_rk4(F_SL, mdot_p1, m0_p1,     tp, Cd_aero, Aref, true,  true,  dt_sim, Pe, Ae, false);
+trP3_NoDragCG  = integrate_vertical_rk4(F_SL, mdot,    m0_closed, tp, Cd_aero, Aref, false, false, dt_sim, Pe, Ae, false);
+trP3_SL_DragCG = integrate_vertical_rk4(F_SL, mdot,    m0_closed, tp, Cd_aero, Aref, true,  false, dt_sim, Pe, Ae, false);
+trP3_SL_DragVG = integrate_vertical_rk4(F_SL, mdot,    m0_closed, tp, Cd_aero, Aref, true,  true,  dt_sim, Pe, Ae, false);
+trP3_Alt_NoDrg = integrate_vertical_rk4(F_SL, mdot,    m0_closed, tp, Cd_aero, Aref, false, true,  dt_sim, Pe, Ae, true);
+trP3_Alt_Drag  = integrate_vertical_rk4(F_SL, mdot,    m0_closed, tp, Cd_aero, Aref, true,  true,  dt_sim, Pe, Ae, true);
 
 bo_alt      = trP3_Alt_Drag.bo_idx;
 F_avg_alt   = mean(trP3_Alt_Drag.F(1:bo_alt));
@@ -233,7 +234,7 @@ if exist('sgtitle', 'file')
     sgtitle('Phase 3 Loop Closure: Recomputed Trajectory vs. Phase 1 Baseline (With Drag & Variable g)', ...
         'FontWeight', 'bold', 'FontSize', 12);
 end
-save_figure(fig1, 'phase3_loop_closure_trajectory_matlab.png');
+save_figure(fig1, 'phase3_loop_closure_trajectory.png');
 
 %% 8. Figure 2: Scaled Thrust Chamber Cross-Section (MATLAB Vector Geometry)
 fig2 = figure('Color', 'w', 'Position', [90, 90, 1300, 580]);
@@ -277,92 +278,10 @@ xlabel('Axial Position from Injector Face, x (mm)', 'FontWeight', 'bold');
 ylabel('Radial Position, r (mm)', 'FontWeight', 'bold');
 title(sprintf('Phase 3 Thrust Chamber Cross-Section (5 kN LOX/RP-1, L* = %.2f m, L_{tot} = %.1f mm, \\alpha = 15^\\circ)', ...
     Lstar, L_engine*1e3), 'FontWeight', 'bold', 'FontSize', 11.5);
-save_figure(fig2, 'phase3_thrust_chamber_cross_section_matlab.png');
-fprintf('Saved MATLAB figures: phase3_loop_closure_trajectory_matlab.png, phase3_thrust_chamber_cross_section_matlab.png\n');
+save_figure(fig2, 'phase3_thrust_chamber_cross_section.png');
+fprintf('Saved Phase 3 figures: phase3_loop_closure_trajectory.png, phase3_thrust_chamber_cross_section.png\n');
 
 %% Local Helper Functions
-function traj = integrate_loop_closed(F_SL, Pe, Ae, mdot, m0, tp, Cd, Aref, include_drag, variable_g, alt_thrust, dt)
-    g0 = 9.80665; RE = 6371000.0; P_SL = 101325.0;
-    mf = m0 - mdot * tp;
-    nBurn = round(tp / dt);
-    dtB = tp / nBurn;
-    maxN = nBurn + 200000;
-
-    t_a = zeros(maxN,1); h_a = zeros(maxN,1); v_a = zeros(maxN,1); m_a = zeros(maxN,1);
-    F_a = zeros(maxN,1); I_a = zeros(maxN,1); p_a = zeros(maxN,1); q_a = zeros(maxN,1);
-
-    function g = grav(hv)
-        if variable_g, r = RE / (RE + max(0.0, hv)); g = g0 * r * r; else, g = g0; end
-    end
-
-    function d = deriv(ti, hi, vi, burning)
-        if burning, mi = m0 - mdot * ti; else, mi = mf; end
-        [pa, rho] = atmosphere_ussa1976(hi);
-        if burning
-            if alt_thrust, Fi = F_SL + (Pe - pa) * Ae; else, Fi = F_SL; end
-        else
-            Fi = 0.0;
-        end
-        gi = grav(hi);
-        if include_drag, Di = 0.5 * rho * vi * abs(vi) * Cd * Aref; else, Di = 0.0; end
-        d = [vi, (Fi - Di) / mi - gi];
-    end
-
-    t = 0; h = 0; v = 0; idx = 1;
-    m_a(1) = m0; F_a(1) = F_SL; I_a(1) = F_SL / (mdot * g0); p_a(1) = P_SL;
-
-    for step = 1:nBurn
-        t0 = (step - 1) * dtB;
-        k1 = deriv(t0,          h,                v,                true);
-        k2 = deriv(t0 + 0.5*dtB, h + 0.5*dtB*k1(1), v + 0.5*dtB*k1(2), true);
-        k3 = deriv(t0 + 0.5*dtB, h + 0.5*dtB*k2(1), v + 0.5*dtB*k2(2), true);
-        k4 = deriv(t0 + dtB,     h + dtB*k3(1),     v + dtB*k3(2),     true);
-        h = h + (dtB / 6.0) * (k1(1) + 2*k2(1) + 2*k3(1) + k4(1));
-        v = v + (dtB / 6.0) * (k1(2) + 2*k2(2) + 2*k3(2) + k4(2));
-        t = step * dtB;
-
-        [pa, rho] = atmosphere_ussa1976(h);
-        if step == nBurn, mi = mf; else, mi = m0 - mdot * t; end
-        if alt_thrust, Fi = F_SL + (Pe - pa) * Ae; else, Fi = F_SL; end
-        idx = idx + 1;
-        t_a(idx)=t; h_a(idx)=h; v_a(idx)=v; m_a(idx)=mi; F_a(idx)=Fi;
-        I_a(idx)=Fi/(mdot*g0); p_a(idx)=pa; q_a(idx)=0.5*rho*v^2;
-    end
-    bo_idx = idx;
-
-    while idx < maxN
-        tP = t; hP = h; vP = v;
-        k1 = deriv(t,          h,               v,               false);
-        k2 = deriv(t + 0.5*dt, h + 0.5*dt*k1(1), v + 0.5*dt*k1(2), false);
-        k3 = deriv(t + 0.5*dt, h + 0.5*dt*k2(1), v + 0.5*dt*k2(2), false);
-        k4 = deriv(t + dt,     h + dt*k3(1),     v + dt*k3(2),     false);
-        h = h + (dt / 6.0) * (k1(1) + 2*k2(1) + 2*k3(1) + k4(1));
-        v = v + (dt / 6.0) * (k1(2) + 2*k2(2) + 2*k3(2) + k4(2));
-        t = t + dt;
-
-        if v <= 0.0
-            frac = vP / (vP - v);
-            hs = frac * dt;
-            s1 = deriv(tP,          hP,               vP,               false);
-            s2 = deriv(tP + 0.5*hs, hP + 0.5*hs*s1(1), vP + 0.5*hs*s1(2), false);
-            s3 = deriv(tP + 0.5*hs, hP + 0.5*hs*s2(1), vP + 0.5*hs*s2(2), false);
-            s4 = deriv(tP + hs,     hP + hs*s3(1),     vP + hs*s3(2),     false);
-            hAp = hP + (hs / 6.0) * (s1(1) + 2*s2(1) + 2*s3(1) + s4(1));
-            [pa, ~] = atmosphere_ussa1976(hAp);
-            idx = idx + 1;
-            t_a(idx)=tP+hs; h_a(idx)=hAp; v_a(idx)=0; m_a(idx)=mf; p_a(idx)=pa;
-            break;
-        end
-        [pa, rho] = atmosphere_ussa1976(h);
-        idx = idx + 1;
-        t_a(idx)=t; h_a(idx)=h; v_a(idx)=v; m_a(idx)=mf; p_a(idx)=pa; q_a(idx)=0.5*rho*v^2;
-    end
-
-    traj.t = t_a(1:idx); traj.h = h_a(1:idx); traj.v = v_a(1:idx); traj.m = m_a(1:idx);
-    traj.F = F_a(1:idx); traj.Isp = I_a(1:idx); traj.pa = p_a(1:idx); traj.q = q_a(1:idx);
-    traj.bo_idx = bo_idx;
-end
-
 function print_traj_line(lbl, tr)
     bo = tr.bo_idx;
     fprintf('  [%-35s] vp = %.2f m/s | hp = %.2f km | h_ap = %.2f km | t_ap = %.2f s\n', ...

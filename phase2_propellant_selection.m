@@ -9,10 +9,10 @@
 % Outputs:
 %   - Command Window trade study, chamber-pressure justification, and tank sizing tables
 %   - phase2_trade_study.csv
-%   - phase2_propellant_trade_study_matlab.png
-%   - phase2_tank_sizing_layout_matlab.png
+%   - phase2_propellant_trade_study.png
+%   - phase2_tank_sizing_layout.png
 
-clear; clc; close all;
+clear; close all;
 
 %% 1. Global Constants & Baseline Engine Requirements
 g0        = 9.80665;        % Standard gravity [m/s^2]
@@ -319,7 +319,7 @@ if exist('sgtitle', 'file')
     sgtitle('Phase 2 Propellant Trade Study (Pc = 2.5 MPa SL, Delivered Efficiency = 93.1% | Sutton 10th Ed. Ch. 5 & 7)', ...
         'FontWeight', 'bold', 'FontSize', 12);
 end
-save_figure(fig1, 'phase2_propellant_trade_study_matlab.png');
+save_figure(fig1, 'phase2_propellant_trade_study.png');
 
 %% 8. Figure 2: Tank Volume & Mass Breakdown
 fig2 = figure('Color', 'w', 'Position', [100, 100, 1050, 520]);
@@ -348,8 +348,8 @@ title(sprintf('Phase 2 Selected LOX / RP-1 Tank Sizing (r = 2.25, P_c = 2.5 MPa,
 legend({'Liquid Propellant Volume (or LOX Mass)', 'Ullage Allowance: 10% LOX / 7% RP-1 (or RP-1 Mass)'}, ...
     'Location', 'northwest');
 
-save_figure(fig2, 'phase2_tank_sizing_layout_matlab.png');
-fprintf('Saved MATLAB figures: phase2_propellant_trade_study_matlab.png, phase2_tank_sizing_layout_matlab.png\n');
+save_figure(fig2, 'phase2_tank_sizing_layout.png');
+fprintf('Saved Phase 2 figures: phase2_propellant_trade_study.png, phase2_tank_sizing_layout.png\n');
 
 %% Helper: Save Figure Across MATLAB Versions
 function save_figure(figHandle, filename)

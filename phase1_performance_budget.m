@@ -4,17 +4,17 @@
 %   Rocket Propulsion Elements, 10th Edition, Chapter 4 (ISBN 978-1-394-18721-8)
 %
 % Requires helper functions in the same folder:
-%   - air_density_ussa1976.m
+%   - atmosphere_ussa1976.m
 %   - integrate_vertical_rk4.m
 %   - run_phase1_case.m
 %
 % Outputs:
 %   - Command Window verification residuals & performance/sensitivity tables
 %   - phase1_baseline_trajectory.csv
-%   - velocity_altitude_vs_time_matlab.png
-%   - sensitivity_study_matlab.png
+%   - velocity_altitude_vs_time.png
+%   - sensitivity_study.png
 
-clear; clc; close all;
+clear; close all;
 
 %% 1. Baseline Requirements & Phase 1 Assumptions
 % Update Isp0, ms0, d_body, and F in Phase 3 to close the design loop.
@@ -182,7 +182,7 @@ if exist('sgtitle', 'file')
         Isp0, tp0, cBase.m0, Cd, Aref), 'FontWeight', 'bold', 'FontSize', 12);
 end
 
-save_figure(fig1, 'velocity_altitude_vs_time_matlab.png');
+save_figure(fig1, 'velocity_altitude_vs_time.png');
 
 %% 7. Figure 2: Sensitivity Study Grouped Bar Chart
 fig2 = figure('Color', 'w', 'Position', [100, 100, 1200, 580]);
@@ -244,8 +244,8 @@ title('Phase 1 Sensitivity Study: Apogee Altitude Impact (-5% I_s and +10% Struc
 legend({'No Drag, Const g_0 (Ch. 4 Analytical)', 'With Drag, Const g_0', 'With Drag, Variable g(h)'}, ...
     'Location', 'northeast');
 
-save_figure(fig2, 'sensitivity_study_matlab.png');
-fprintf('Saved MATLAB figures: velocity_altitude_vs_time_matlab.png, sensitivity_study_matlab.png\n');
+save_figure(fig2, 'sensitivity_study.png');
+fprintf('Saved Phase 1 figures: velocity_altitude_vs_time.png, sensitivity_study.png\n');
 
 %% Helper: Save Figure Across MATLAB Versions
 function save_figure(figHandle, filename)

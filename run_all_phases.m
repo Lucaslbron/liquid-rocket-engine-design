@@ -5,6 +5,8 @@
 % Theory & Equations: Sutton, Biblarz, & Morehart,
 %   Rocket Propulsion Elements, 10th Edition (ISBN 978-1-394-18721-8)
 
+clc; clear; close all;
+
 fprintf('======================================================================\n');
 fprintf('  LIQUID ROCKET ENGINE DESIGN PROJECT — FULL MATLAB PIPELINE (PH 1-3)\n');
 fprintf('======================================================================\n\n');
@@ -19,5 +21,5 @@ fprintf('\n>>> Running Phase 3: Integration, Sizing & Loop Closure...\n');
 phase3_integration_and_sizing;
 
 fprintf('\n======================================================================\n');
-fprintf('  ALL PHASES COMPLETE. CSV tables and MATLAB PNG figures saved.\n');
+fprintf('  ALL PHASES COMPLETE. CSV tables and PNG figures saved.\n');
 fprintf('======================================================================\n');
