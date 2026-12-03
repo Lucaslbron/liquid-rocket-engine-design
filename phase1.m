@@ -1,13 +1,9 @@
-%% Phase 1: Mission and Performance Budget (MATLAB Driver)
-% Liquid Rocket Engine Design Project
-% Theory & Equations: Sutton, Biblarz, & Morehart,
-%   Rocket Propulsion Elements, 10th Edition, Chapter 4 (ISBN 978-1-394-18721-8)
-%
+%% Phase 1: Mission and Performance Budget
 % Requires helper functions in the same folder:
 %   - atmosphere_ussa1976.m
 %   - integrate_vertical_rk4.m
 %   - run_phase1_case.m
-%
+
 % Outputs:
 %   - Command Window verification residuals & performance/sensitivity tables
 %   - phase1_baseline_trajectory.csv
@@ -28,28 +24,16 @@ Aref   = pi * d_body^2 / 4.0;    % Aerodynamic reference area [m^2]
 Cd     = 0.40;                   % Effective mission-averaged drag coefficient [-]
 
 %% 2. Run Baseline & Sensitivity Study Cases
-cBase = run_phase1_case( ...
-    'Baseline Reference (Isp=250s, ms=25kg)', ...
-    {'Baseline Reference', 'Isp=250 s, ms=25.0 kg, tp=30 s'}, ...
-    F, Isp0, tp0, ms0, mpay, Cd, Aref);
+cBase = run_phase1_case('Baseline Reference (Isp=250s, ms=25kg)', {'Baseline Reference', 'Isp=250 s, ms=25.0 kg, tp=30 s'}, F, Isp0, tp0, ms0, mpay, Cd, Aref);
 
-% Case A1: -5% Isp, fixed F and fixed mp (tank-limited -> shorter burn time tp = 28.5 s)
-cIspFixedMp = run_phase1_case( ...
-    '-5% Isp: Tank-Limited (Fixed mp, tp=28.5s)', ...
-    {'-5% Isp: Tank-Limited', 'Fixed mp=61.2 kg -> Early Burnout (28.5 s)'}, ...
-    F, Isp0 * 0.95, tp0 * 0.95, ms0, mpay, Cd, Aref);
+% Case A1: -5% Isp, fixed F and fixed mp (tank-limited -> shorter burn time, tp = 28.5 s)
+cIspFixedMp = run_phase1_case('-5% Isp: Tank-Limited (Fixed mp, tp=28.5s)', {'-5% Isp: Tank-Limited', 'Fixed mp=61.2 kg -> Early Burnout (28.5 s)'}, F, Isp0 * 0.95, tp0 * 0.95, ms0, mpay, Cd, Aref);
 
 % Case A2: -5% Isp, fixed F and fixed tp = 30 s (impulse-limited -> higher mp = 64.4 kg)
-cIspFixedTp = run_phase1_case( ...
-    '-5% Isp: Fixed 30 s Burn (+3.2 kg prop)', ...
-    {'-5% Isp: Fixed 30 s Burn', 'Loads +3.2 kg Propellant (mp=64.4 kg)'}, ...
-    F, Isp0 * 0.95, tp0, ms0, mpay, Cd, Aref);
+cIspFixedTp = run_phase1_case('-5% Isp: Fixed 30 s Burn (+3.2 kg prop)', {'-5% Isp: Fixed 30 s Burn', 'Loads +3.2 kg Propellant (mp=64.4 kg)'}, F, Isp0 * 0.95, tp0, ms0, mpay, Cd, Aref);
 
 % Case B: +10% structural mass (ms = 27.5 kg)
-cMsHigh = run_phase1_case( ...
-    '+10% Structural Mass (ms=27.5kg)', ...
-    {'+10% Structural Mass', 'Heavier Dry Hardware (ms=27.5 kg)'}, ...
-    F, Isp0, tp0, ms0 * 1.10, mpay, Cd, Aref);
+cMsHigh = run_phase1_case('+10% Structural Mass (ms=27.5kg)', {'+10% Structural Mass', 'Heavier Dry Hardware (ms=27.5 kg)'}, F, Isp0, tp0, ms0 * 1.10, mpay, Cd, Aref);
 
 cases = [cBase, cIspFixedMp, cIspFixedTp, cMsHigh];
 
@@ -101,8 +85,7 @@ T_out = table( ...
     tr.a(sampleIdx), ...
     tr.q(sampleIdx) / 1e3, ...
     tr.D(sampleIdx), ...
-    'VariableNames', {'time_s', 'altitude_km_drag_varg', 'velocity_ms_drag_varg', ...
-                      'mass_kg', 'accel_ms2', 'q_kPa', 'drag_N'});
+    'VariableNames', {'time_s', 'altitude_km_drag_varg', 'velocity_ms_drag_varg', 'mass_kg', 'accel_ms2', 'q_kPa', 'drag_N'});
 writetable(T_out, 'phase1_baseline_trajectory.csv');
 fprintf('\nExported CSV: phase1_baseline_trajectory.csv\n');
 
