@@ -1,0 +1,7 @@
+Propellant,Role,Formula,Molar_Mass_g_per_mol,Freezing_Point_K,Normal_Boiling_Point_K,Loading_Density_kgm3,Specific_Gravity,Storage_Class,Toxicity_And_Hazard_Summary,Source
+Liquid Oxygen (LOX),Oxidizer,O2,32.00,54.8,90.2,1141.0,1.141,Cryogenic,Non-toxic strong oxidizer; cryogenic cold-burn & hydrocarbon impact-ignition hazard,Sutton 10th Ed. Ch. 7 Table 7-1
+RP-1 (Refined Kerosene),Fuel,CH1.97 (avg),175.0,225.0,489.0,807.0,0.807,Earth-Storable,Low toxicity; combustible hydrocarbon; coking above ~560 K wall temp,Sutton 10th Ed. Ch. 7 Table 7-1
+Ethyl Alcohol (Anhydrous Ethanol),Fuel,C2H5OH,46.07,159.0,351.5,789.0,0.789,Earth-Storable,Very low toxicity; water-miscible fire suppression; excellent coolant,Sutton 10th Ed. Ch. 7 Table 7-1
+Nitrogen Tetroxide (N2O4),Oxidizer,N2O4,92.01,261.9,294.3,1447.0,1.447,Earth-Storable (narrow liquid band),Extreme inhalation toxicity (TLV ~3 ppm); corrosive red fuming oxidizer,Sutton 10th Ed. Ch. 7 Table 7-1
+Monomethylhydrazine (MMH),Fuel,CH3NHNH2,46.07,220.7,360.4,874.0,0.874,Earth-Storable,Extreme toxicity & suspected carcinogen (TLV ~0.01 ppm); hypergolic with N2O4,Sutton 10th Ed. Ch. 7 Table 7-1
+90% Hydrogen Peroxide (HTP),Oxidizer,H2O2 (90% wt),34.01,261.7,414.0,1392.0,1.392,Storable (vented),Strong oxidizer; severe skin burns; exothermic catalytic-decomposition detonation risk,Sutton 10th Ed. Ch. 7 Table 7-1

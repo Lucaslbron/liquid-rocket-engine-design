@@ -1,0 +1,9 @@
+Layer,Region,hb_Geopotential_Base_m,h_Top_m,Lb_Lapse_Rate_K_per_m,Tb_Base_Temp_K,Pb_Base_Pressure_Pa,Source
+1,Troposphere,0.0,11000.0,-0.0065,288.15,101325.0,NOAA/NASA/USAF U.S. Standard Atmosphere 1976 (NASA-TM-X-74335); Sutton Appendix
+2,Tropopause / Lower Stratosphere,11000.0,20000.0,0.0,216.65,22632.06,NOAA/NASA/USAF U.S. Standard Atmosphere 1976
+3,Stratosphere,20000.0,32000.0,0.0010,216.65,5474.889,NOAA/NASA/USAF U.S. Standard Atmosphere 1976
+4,Upper Stratosphere,32000.0,47000.0,0.0028,228.65,868.0187,NOAA/NASA/USAF U.S. Standard Atmosphere 1976
+5,Stratopause,47000.0,51000.0,0.0,270.65,110.9063,NOAA/NASA/USAF U.S. Standard Atmosphere 1976
+6,Mesosphere,51000.0,71000.0,-0.0028,270.65,66.93887,NOAA/NASA/USAF U.S. Standard Atmosphere 1976
+7,Upper Mesosphere,71000.0,86000.0,-0.0020,214.65,3.956420,NOAA/NASA/USAF U.S. Standard Atmosphere 1976
+8,Thermosphere Exponential Tail (>86 km),86000.0,Inf,0.0,186.87,0.37338,Exponential decay with H_scale = 5800 m and rho_86 = 6.95788e-6 kg/m^3

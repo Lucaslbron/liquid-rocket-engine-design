@@ -1,0 +1,11 @@
+Parameter,Symbol,Textbook_Range,Selected_Value,Units,Used_In_Script,Source
+Characteristic Chamber Length (LOX/RP-1),L*,1.02 - 1.27,1.15,m,phase_3.m,Sutton 10th Ed. Ch. 8 Table 8-2
+Chamber Contraction Ratio,Ac/At (eps_c),3.0 - 5.0,4.0,-,phase_3.m,Sutton 10th Ed. Ch. 8 (keeps chamber Mach < 0.25)
+Convergent Cone Half-Angle,beta,30 - 45,35.0,deg,phase_3.m,Sutton 10th Ed. Ch. 3 & Ch. 8
+Divergent Conical Half-Angle,alpha,12 - 18,15.0,deg,phase_3.m,Sutton 10th Ed. Ch. 3 (divergence factor lambda = 0.9830)
+Combustion Efficiency,eta_c*,0.94 - 0.99,0.96,-,phase_2.m & phase_3.m,Sutton 10th Ed. Ch. 3
+Nozzle Thrust Coefficient Efficiency,eta_CF,0.95 - 0.98,0.97,-,phase_2.m & phase_3.m,Sutton 10th Ed. Ch. 3 (includes lambda = 0.9830 & friction)
+Injector Pressure Drop Ratio,dP_inj/Pc,0.15 - 0.25,0.20,-,phase_2.m & phase_3.m,Sutton 10th Ed. Ch. 8 (chugging stability criterion)
+Sharp-Edged Orifice Discharge Coeff.,Cd_inj,0.65 - 0.75,0.70,-,phase_3.m,Sutton 10th Ed. Ch. 8 Table 8-3
+RP-1 Boundary-Layer Film Cooling,film_frac,0.05 - 0.10,0.06,-,phase_3.m,Sutton 10th Ed. Ch. 8 (protects ablative liner & graphite throat)
+304L SS Chamber Shell Yield Strength,Sy_304L,205,205.0,MPa,phase_3.m,ASM / MMPDS (annealed 304L stainless steel)
