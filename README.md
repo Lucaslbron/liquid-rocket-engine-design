@@ -1,6 +1,6 @@
-# Liquid Rocket Engine Design Project (`5 kN` Sounding Rocket)
+# Liquid Rocket Engine Motor Design Project
 
-100% MATLAB engineering modeling suite, CSV data tables, and publication-ready figures for a pressure-fed, single-stage `5 kN` liquid-propellant sounding rocket engine (**LOX / RP-1**, $r = 2.25$, $p_c = 2.50\text{ MPa}$). All governing equations and tabulated propellant data follow **Sutton, Biblarz, & Morehart, *Rocket Propulsion Elements*, 10th Edition** (ISBN `978-1-394-18721-8`, Chapters 3, 4, 5, 7, & 8).
+MATLAB engineering modeling repo, CSV data tables, and publication-ready figures for a pressure-fed, single-stage `5 kN` liquid-propellant sounding rocket engine (**LOX / RP-1**, $r = 2.25$, $p_c = 2.50\text{ MPa}$). All governing equations and tabulated propellant data follow **Sutton, Biblarz, & Morehart, *Rocket Propulsion Elements*, 10th Edition** (ISBN `978-1-394-18721-8`, Chapters 3, 4, 5, 7, & 8).
 
 ---
 
