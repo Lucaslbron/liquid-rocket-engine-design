@@ -1,7 +1,6 @@
 function [CF, eps] = ideal_nozzle_cf(k, Pc, Pe)
 % IDEAL_NOZZLE_CF  Ideal thrust coefficient CF and area ratio Ae/At for optimum expansion (pe = pa).
-%   Theory: Sutton, Biblarz, & Morehart, Rocket Propulsion Elements, 10th Ed., Chapter 3.
-%
+%   Equations located in Chapter 3
 %   Inputs:
 %       k   - Effective specific heat ratio [-]
 %       Pc  - Chamber stagnation pressure [Pa]
