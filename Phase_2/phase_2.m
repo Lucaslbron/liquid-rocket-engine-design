@@ -1,11 +1,7 @@
 %% Phase 2: Propellant Selection, Weighted Trade Study, and Tank Sizing (MATLAB)
-% Liquid Rocket Engine Design Project
-% Theory & Data: Sutton, Biblarz, & Morehart,
-%   Rocket Propulsion Elements, 10th Edition, Chapters 3, 5, & 7 (ISBN 978-1-394-18721-8)
-%
 % Requires helper function in the same folder:
 %   - ideal_nozzle_cf.m
-%
+
 % Outputs:
 %   - Command Window trade study, chamber-pressure justification, and tank sizing tables
 %   - phase2_trade_study.csv
