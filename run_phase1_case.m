@@ -1,7 +1,6 @@
 function r = run_phase1_case(name, label_lines, F, Isp, tp, ms, mpay, Cd, Aref)
 % RUN_PHASE1_CASE  Evaluate one Phase 1 rocket performance configuration.
-%   Computes Sutton Ch. 4 analytical drag-free results and all four RK4
-%   numerical trajectory variants:
+%   Computes Sutton Ch. 4 analytical drag-free results and all four RK4 numerical trajectory variants:
 %     1) No Drag, Constant g0 (analytical verification)
 %     2) No Drag, Variable g(h)
 %     3) With Drag, Constant g0
