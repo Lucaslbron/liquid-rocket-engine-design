@@ -1,7 +1,6 @@
 function traj = integrate_vertical_rk4(F_SL, mdot, m0, tp, Cd, Aref, include_drag, variable_g, dt, Pe, Ae, alt_thrust)
 % INTEGRATE_VERTICAL_RK4  1D vertical rocket trajectory using 4th-order Runge-Kutta.
-%   Shared trajectory engine for Phase 1 (constant thrust) and Phase 3 (loop-closed
-%   altitude-compensated thrust). Integrates Sutton, Biblarz, & Morehart (10th Ed., Ch. 4):
+%   Shared trajectory engine for Phase 1 (constant thrust) and Phase 3 (loop-closed altitude-compensated thrust). Integrates Sutton, Biblarz, & Morehart (10th Ed., Ch. 4):
 %       m * (du/dt) = F(h) - D - m*g(h)
 %   from launch (t = 0) through burnout (t = tp) and ballistic coast to apogee (u = 0).
 %
