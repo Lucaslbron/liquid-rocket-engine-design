@@ -1,7 +1,4 @@
 %% Phase 3: Engine Sizing, Loop Closure, Thrust Chamber Cross-Section & Apogee Recomputation (MATLAB)
-% Liquid Rocket Engine Design Project
-% Theory & Equations: Sutton, Biblarz, & Morehart,
-%   Rocket Propulsion Elements, 10th Edition, Chapters 3, 4, 5, 7, & 8 (ISBN 978-1-394-18721-8)
 %
 % Requires helper functions in the same folder:
 %   - atmosphere_ussa1976.m
