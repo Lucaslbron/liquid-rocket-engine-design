@@ -1,4 +1,4 @@
-# 5 kN Liquid Rocket Engine Design Project
+# Liquid Rocket Engine Motor Design Project
 
 MATLAB scripts, reference tables, and plots for designing a pressure-fed, single-stage 5 kN liquid-propellant sounding rocket engine. Equations and propellant data are based on *Rocket Propulsion Elements* (10th Edition) by Sutton, Biblarz, and Morehart, along with the 1976 U.S. Standard Atmosphere.
 
